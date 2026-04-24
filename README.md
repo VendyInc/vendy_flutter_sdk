@@ -2,18 +2,13 @@
 
 Vendy payment checkout popup for Flutter — Android, iOS, macOS, and Web.
 
-Calls the Vendy API to create a checkout URL, then presents it in a platform-appropriate UI:
-
-- **Android / iOS / macOS** — `webview_flutter` in either an iOS-style modal bottom sheet or a fullscreen page with a configurable slide transition
-- **Flutter Web** — a fixed full-screen DOM overlay with an iframe (no Flutter z-index conflicts)
-
 ## Installation
 
 Add to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  vendy: ^1.0.0
+  vendy: ^1.x.x
 ```
 
 Then run:
@@ -175,22 +170,22 @@ Returns `true` if a checkout is currently visible.
 
 ### `NewTransactionOptions`
 
-| Property         | Type                                   | Required | Description                            |
-|------------------|----------------------------------------|----------|----------------------------------------|
-| `key`            | `String`                               | ✓        | `"Bearer <token>"`                     |
-| `amount`         | `num`                                  | ✓        | Amount in smallest currency unit       |
-| `msisdn`         | `String`                               | ✓        | Customer phone number                  |
-| `currency`       | `String`                               | ✓        | ISO currency code, e.g. `"NGN"`        |
-| `test`           | `bool`                                 |          | Switch between test mode and live mode |
-| `product`        | `VendyProduct`                         | ✓        | See below                              |
-| `channel`        | `VendyChannel?`                        |          | `whatsapp` \| `web`                    |
-| `device`         | `VendyDevice?`                         |          | `ios` \| `android` \| `web`            |
-| `meta`           | `VendyMeta?`                           |          | Extra metadata                         |
-| `chargeCustomer` | `bool?`                                |          | Whether to charge the customer         |
-| `onSuccess`      | `void Function(VendyTransactionData)?` |          |                                        |
-| `onLoad`         | `void Function()?`                     |          |                                        |
-| `onCancel`       | `void Function()?`                     |          |                                        |
-| `onError`        | `void Function(VendyError)?`           |          |                                        |
+| Property         | Type                                | Required | Description                            |
+|------------------|-------------------------------------|----------|----------------------------------------|
+| `key`            | `String`                            | ✓        | `"Bearer <token>"`                     |
+| `amount`         | `num`                               | ✓        | Amount in smallest currency unit       |
+| `msisdn`         | `String`                            | ✓        | Customer phone number                  |
+| `currency`       | `String`                            | ✓        | ISO currency code, e.g. `"NGN"`        |
+| `test`           | `bool`                              |          | Switch between test mode and live mode |
+| `product`        | `VendyProduct`                      | ✓        | See below                              |
+| `channel`        | `VendyChannel?`                     |          | `whatsapp` \| `web`                    |
+| `device`         | `VendyDevice?`                      |          | `ios` \| `android` \| `web`            |
+| `meta`           | `VendyMeta?`                        |          | Extra metadata                         |
+| `chargeCustomer` | `bool?`                             |          | Whether to charge the customer         |
+| `onSuccess`      | `void Function(VendyPaymentData)?`  |          |                                        |
+| `onLoad`         | `void Function()?`                  |          |                                        |
+| `onCancel`       | `void Function()?`                  |          |                                        |
+| `onError`        | `void Function(VendyError)?`        |          |                                        |
 
 ### `VendyProduct`
 
@@ -226,6 +221,33 @@ class VendyTransactionData {
   final String businessName;
   final String paymentLink;
   final VendyMeta? meta;
+}
+```
+
+### `VendyPaymentData`
+
+```dart
+class VendyPaymentData {
+  final String refId;
+  final String msisdn;
+  final num amount;
+  final num requestAmount;
+  final String currency;
+  final String description;
+  final num requestAmount;
+  final num billRate;
+  final num billAmount;
+  final num billRequestAmount;
+  final String billCurrency;
+  final num fees;
+  final Map<String, dynamic> method;
+  final Map<String, dynamic> brand;
+  final String status;
+  final String reason;
+  final String rawReason;
+  final String createdAt;
+  final String updatedAt;
+  final Map<String, dynamic>? metadata;
 }
 ```
 
