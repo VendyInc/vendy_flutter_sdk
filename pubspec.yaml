@@ -1,7 +1,7 @@
 name: vendy
 description: "Vendy payment checkout popup for Flutter — Android, iOS, macOS, and Web."
-version: 0.0.1
-homepage:
+version: 1.0.0
+homepage: https://myvendy.com/developers
 
 environment:
   sdk: ^3.11.1
